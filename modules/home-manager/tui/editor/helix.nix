@@ -47,7 +47,7 @@
         }
         {
           name = "markdown";
-          language-servers = [ "marksman" "ltex-ls" ];
+          language-servers = [ "marksman" "ltex-ls-plus" ];
           formatter = {
             command = "deno";
             args = [
