@@ -21,7 +21,7 @@
         deno
         dockerfile-language-server
         jq-lsp
-        ltex-ls
+        ltex-ls-plus
         lua-language-server
         marksman
         nil
