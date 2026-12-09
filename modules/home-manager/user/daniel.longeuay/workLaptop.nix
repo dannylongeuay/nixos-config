@@ -48,6 +48,7 @@
       aws-nuke
       glab
       sops
+      gcx
     ];
 
   imports =
