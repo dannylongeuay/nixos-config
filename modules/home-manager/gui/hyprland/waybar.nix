@@ -8,6 +8,8 @@ in
   config = {
     programs.waybar = {
       enable = true;
+      # started (and restarted on crash) with the Hyprland session
+      systemd.enable = true;
       settings = {
         primary = {
           position = "top";

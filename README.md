@@ -60,7 +60,7 @@ modules/
 │   │   ├── i18n.nix              #   en_US.UTF-8 locale
 │   │   ├── networking.nix        #   NetworkManager
 │   │   ├── nh.nix                #   nh (Nix Helper)
-│   │   ├── nix.nix               #   flakes, trusted users, GC       ← also used by nix-darwin
+│   │   ├── nix.nix               #   flakes, trusted users, GC, store optimise ← also used by nix-darwin
 │   │   ├── programs.nix          #   zsh + fish system-wide          ← also used by nix-darwin
 │   │   ├── services.nix          #   printing, libinput, upower
 │   │   ├── system.nix            #   stateVersion
@@ -263,6 +263,9 @@ nix build .#nixosConfigurations.<host>.config.system.build.toplevel   # explicit
 
 To collect by hand, run `nh clean all --keep 5` or `sudo nix-collect-garbage -d`.
 
+`nix.optimise.automatic` also runs on a schedule (systemd timer on NixOS, launchd on macOS) and
+hard-links identical files in the store to save space. To run it by hand: `nix store optimise`.
+
 ---
 
 ## Updating the flake
@@ -348,8 +351,8 @@ A few modules declare their own options so host profiles can tune them:
 | `hypridle_suspend_timeout`   | `gui/hyprland/hypridle.nix`    | null or int (seconds) | `null` (never suspend)                                    | `laptop` (`900`)        |
 | `catppuccin_palette`         | `common/theme.nix`             | attrs (read-only)     | colors of the active flavor                               | —                       |
 
-`hyprland_startup_apps` runs in Hyprland's `hyprland.start` handler, after waybar, which always
-starts. Each entry becomes `hl.exec_cmd(command, rules)`. `rules` is optional and takes window
+`hyprland_startup_apps` runs in Hyprland's `hyprland.start` handler. waybar is not in it: it runs
+as a systemd user service tied to the Hyprland session. Each entry becomes `hl.exec_cmd(command, rules)`. `rules` is optional and takes window
 rules for the spawned program:
 
 ```nix
@@ -564,7 +567,7 @@ Key repeat is a 200 ms delay at 32 per second, and focus does **not** follow the
 | `SUPER + ESCAPE`              | Turn displays off and lock (hyprlock)          |
 | `SUPER + BACKSPACE`           | Turn displays back on (works while locked)     |
 | `PRINT`                       | Region screenshot (hyprshot)                   |
-| `SUPER + SHIFT + W`           | Restart waybar                                 |
+| `SUPER + SHIFT + W`           | Restart waybar (`systemctl --user restart waybar`) |
 | `SUPER + CTRL + F`            | Toggle floating                                |
 | `SUPER + SHIFT + F`           | Toggle fullscreen                              |
 | `SUPER + H/J/K/L`             | Focus left/down/up/right                       |

@@ -143,7 +143,6 @@ in
             "hyprland.start"
             (lua /* lua */ ''
               function()
-                hl.exec_cmd("waybar")
                 ${lib.concatMapStringsSep "\n  " startupExec config.hyprland_startup_apps}
               end
             '')
@@ -238,7 +237,7 @@ in
           ))
           (bind "PRINT" (dsp.exec "hyprshot -m region"))
 
-          (bind "SUPER + SHIFT + W" (dsp.exec "pkill waybar; waybar"))
+          (bind "SUPER + SHIFT + W" (dsp.exec "systemctl --user restart waybar"))
 
           (bind "SUPER + CTRL + F" dsp.float)
           (bind "SUPER + SHIFT + F" dsp.fullscreen)
@@ -292,7 +291,7 @@ in
   };
   options = {
     hyprland_startup_apps = lib.mkOption {
-      description = "Programs launched when Hyprland starts (after waybar).";
+      description = "Programs launched when Hyprland starts.";
       type = lib.types.listOf (
         lib.types.submodule {
           options = {
