@@ -25,7 +25,7 @@
         lua-language-server
         marksman
         nil
-        nixpkgs-fmt
+        nixfmt
         bash-language-server
         taplo
         terraform
@@ -37,7 +37,7 @@
       language = [
         {
           name = "nix";
-          formatter.command = "nixpkgs-fmt";
+          formatter.command = "nixfmt";
           auto-format = true;
         }
         {

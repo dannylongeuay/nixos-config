@@ -230,7 +230,8 @@ expands to `nh os switch --ask --hostname laptop .`. Run them from the repo root
 ### Build without activating
 
 ```sh
-nix flake check                                   # evaluate every output
+nix flake check                                   # build every configuration for this system
+nix fmt                                           # format all .nix files with nixfmt
 nixos-rebuild build --flake .#<host>              # build the system into ./result
 nh os build --hostname <host> .                   # same, with nh's diff output
 home-manager build --flake .#cyberdan@<host>      # build the home profile into ./result
@@ -432,7 +433,7 @@ utilities. The **Replaces** column names the conventional tool each one stands i
 | -------------------- | ------------------------------------------------------------ |
 | nh                   | Rebuild wrapper with diffs and confirmation (`nos`, `nhs`)   |
 | nix-search-tv + `ns` | Fuzzy nixpkgs search. `ns` is the upstream fzf script        |
-| nixpkgs-fmt, nil     | Formatter and LSP for `.nix` (through helix)                 |
+| nixfmt, nil          | Formatter and LSP for `.nix` (through helix)                 |
 
 ### Editor & development
 
@@ -447,7 +448,7 @@ helix's `PATH` only, **not** your shell's:
 
 | Language(s)                  | Tools                                         |
 | ---------------------------- | --------------------------------------------- |
-| Nix                          | `nil`, `nixpkgs-fmt` (format on save)         |
+| Nix                          | `nil`, `nixfmt` (format on save)              |
 | Markdown                     | `marksman`, `ltex-ls-plus` (grammar), `deno fmt` (manual format) |
 | Bash                         | `bash-language-server`                        |
 | Lua                          | `lua-language-server`                         |
