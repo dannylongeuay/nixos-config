@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
   catppuccin = {
@@ -13,6 +13,7 @@
   home.homeDirectory = "/home/cyberdan";
   home.stateVersion = "23.11";
   home.pointerCursor.enable = true;
+  home.packages = [ pkgs.claude-code ];
 
   hyprland_startup_apps = [
     {

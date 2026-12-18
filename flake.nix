@@ -1,5 +1,5 @@
 {
-  description = "Home Manager configuration of cyberdan";
+  description = "NixOS, nix-darwin and home-manager configuration for my machines";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -26,13 +26,39 @@
       ...
     }:
     let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs {
-        system = system;
-        config.allowUnfree = true;
-        overlays = [ claude-code.overlays.default ];
-      };
       lib = nixpkgs.lib;
+
+      mkPkgs =
+        system:
+        import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+          overlays = [ claude-code.overlays.default ];
+        };
+      linuxPkgs = mkPkgs "x86_64-linux";
+      darwinPkgs = mkPkgs "aarch64-darwin";
+
+      # NixOS host from modules/nixos/hosts/<host>
+      mkNixos =
+        host:
+        lib.nixosSystem {
+          pkgs = linuxPkgs;
+          modules = [
+            ./modules/nixos/hosts/${host}
+            catppuccin.nixosModules.catppuccin
+          ];
+        };
+
+      # standalone home-manager profile from a single user module
+      mkHome =
+        pkgs: module:
+        home-manager.lib.homeManagerConfiguration {
+          inherit pkgs;
+          modules = [
+            module
+            catppuccin.homeModules.catppuccin
+          ];
+        };
     in
     {
       formatter = {
@@ -54,56 +80,16 @@
         };
       };
 
-      nixosConfigurations.desktop = lib.nixosSystem {
-        inherit system;
-        inherit pkgs;
-        modules = [
-          ./modules/nixos/hosts/desktop
-          catppuccin.nixosModules.catppuccin
-        ];
-      };
-      homeConfigurations."cyberdan@desktop" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        modules = [
-          ./modules/home-manager/user/cyberdan/desktop.nix
-          catppuccin.homeModules.catppuccin
-          {
-            home.packages = [ pkgs.claude-code ];
-          }
-        ];
-      };
+      nixosConfigurations = lib.genAttrs [ "desktop" "laptop" ] mkNixos;
 
-      nixosConfigurations.laptop = lib.nixosSystem {
-        inherit system;
-        inherit pkgs;
-        modules = [
-          ./modules/nixos/hosts/laptop
-          catppuccin.nixosModules.catppuccin
-        ];
-      };
-      homeConfigurations."cyberdan@laptop" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        modules = [
-          ./modules/home-manager/user/cyberdan/laptop.nix
-          catppuccin.homeModules.catppuccin
-          {
-            home.packages = [ pkgs.claude-code ];
-          }
-        ];
+      homeConfigurations = {
+        "cyberdan@desktop" = mkHome linuxPkgs ./modules/home-manager/user/cyberdan/desktop.nix;
+        "cyberdan@laptop" = mkHome linuxPkgs ./modules/home-manager/user/cyberdan/laptop.nix;
+        workUser = mkHome darwinPkgs ./modules/home-manager/user/daniel.longeuay/workLaptop.nix;
       };
 
       darwinConfigurations.workLaptop = nix-darwin.lib.darwinSystem {
         modules = [ ./modules/nix-darwin/hosts/workLaptop.nix ];
-      };
-      homeConfigurations.workUser = home-manager.lib.homeManagerConfiguration {
-        pkgs = import nixpkgs {
-          system = "aarch64-darwin";
-          config.allowUnfree = true;
-        };
-        modules = [
-          ./modules/home-manager/user/daniel.longeuay/workLaptop.nix
-          catppuccin.homeModules.catppuccin
-        ];
       };
     };
 }
