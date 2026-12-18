@@ -34,6 +34,12 @@ let
   bind = keys: dispatcher: { _args = [ keys dispatcher ]; };
   bindOpts = keys: dispatcher: opts: { _args = [ keys dispatcher opts ]; };
 
+  toLua = lib.generators.toLua { multiline = false; };
+  startupExec = app:
+    if app.rules == { }
+    then "hl.exec_cmd(${toLua app.command})"
+    else "hl.exec_cmd(${toLua app.command}, ${toLua app.rules})";
+
   workspaceBinds = lib.concatMap
     (i:
       let key = toString (lib.mod i 10);
@@ -110,7 +116,7 @@ in
             (lua /* lua */ ''
               function()
                 hl.exec_cmd("waybar")
-                hl.exec_cmd("firefox")
+                ${lib.concatMapStringsSep "\n  " startupExec config.hyprland_startup_apps}
               end
             '')
           ];
@@ -245,7 +251,21 @@ in
   };
   options = {
     hyprland_startup_apps = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
+      description = "Programs launched when Hyprland starts (after waybar).";
+      type = lib.types.listOf (lib.types.submodule {
+        options = {
+          command = lib.mkOption {
+            type = lib.types.str;
+            description = "Shell command to run.";
+          };
+          rules = lib.mkOption {
+            type = lib.types.attrsOf (lib.types.oneOf [ lib.types.str lib.types.int lib.types.bool ]);
+            default = { };
+            example = { workspace = "1 silent"; };
+            description = "Window rules for the spawned program (the hl.exec_cmd rules table).";
+          };
+        };
+      });
       default = [ ];
     };
     hyprland_monitor = lib.mkOption {
