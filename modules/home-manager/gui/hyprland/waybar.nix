@@ -1,7 +1,7 @@
 { config, lib, ... }:
 
 let
-  palette = (lib.importJSON "${config.catppuccin.sources.palette}/palette.json").${config.catppuccin.flavor}.colors;
+  palette = config.catppuccin_palette;
   coloredIcon = icon: color: "<span color='${palette.${color}.hex}'>${icon}</span>";
 in
 {

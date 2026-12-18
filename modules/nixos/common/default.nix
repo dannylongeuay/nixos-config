@@ -4,7 +4,7 @@
       ./boot.nix
       ./console.nix
       ./environment.nix
-      ./il8n.nix
+      ./i18n.nix
       ./fonts.nix
       ./networking.nix
       ./nh.nix

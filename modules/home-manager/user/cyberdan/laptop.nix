@@ -9,11 +9,9 @@
   };
 
   hyprland_input_sensitivity = -0.6;
-  hyprland_startup_apps =
-    [
-      { command = "firefox"; rules.workspace = "1 silent"; }
-      { command = "kitty"; rules.workspace = "2 silent"; }
-    ];
+  hyprland_devices = [
+    { name = "dll0945:00-04f3:311c-touchpad"; sensitivity = 0.1; }
+  ];
   imports =
     [
       ./common.nix

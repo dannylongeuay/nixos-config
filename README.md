@@ -57,7 +57,7 @@ modules/
 │   │   ├── console.nix           #   catppuccin TTY
 │   │   ├── environment.nix       #   system packages (helix, vim)   ← also used by nix-darwin
 │   │   ├── fonts.nix             #   Nerd Fonts                      ← also used by nix-darwin
-│   │   ├── il8n.nix              #   en_US.UTF-8 locale
+│   │   ├── i18n.nix              #   en_US.UTF-8 locale
 │   │   ├── networking.nix        #   NetworkManager
 │   │   ├── nh.nix                #   nh (Nix Helper)
 │   │   ├── nix.nix               #   flakes, trusted users, GC       ← also used by nix-darwin
@@ -65,7 +65,7 @@ modules/
 │   │   ├── services.nix          #   printing, libinput, upower
 │   │   ├── system.nix            #   stateVersion
 │   │   ├── time.nix              #   America/New_York
-│   │   ├── user.nix              #   default shell = zsh
+│   │   ├── user.nix              #   cyberdan user, default shell = zsh
 │   │   ├── virtualization.nix    #   Docker (rootless; currently disabled)
 │   │   └── xserver.nix           #   X server on, LightDM off
 │   ├── gui/                      # hyprland (system side), steam
@@ -279,7 +279,6 @@ build`) when an update looks large.
 
 1. Create `modules/nixos/hosts/<host>/default.nix`, using `desktop/default.nix` as the model:
    - `networking.hostName = "<host>";`
-   - the `users.users.cyberdan` block (`isNormalUser`, `networkmanager` and `wheel` groups)
    - `nix.gc.dates`, plus anything hardware-specific
    - `imports = [ ./hardware-configuration.nix ../../common ../../gui ../../sound ];`, adding
      `../../nvidia` **only** if the machine has an NVIDIA GPU
@@ -297,6 +296,7 @@ build`) when an update looks large.
 
 1. Create `modules/home-manager/user/cyberdan/<host>.nix`, using `laptop.nix` as the model:
    - the `hms` / `nhs` / `nrs` / `nos` fish abbreviations with `<host>` filled in
+   - `hyprland_nvidia = false;` if the machine has no NVIDIA GPU (`common.nix` sets it to `true`)
    - any [custom options](#custom-home-manager-options) that should differ from the defaults
    - `imports = [ ./common.nix ];`
 2. Add an output to `flake.nix`:
@@ -319,9 +319,9 @@ Then run `git add -A` and rebuild both levels.
 The NVIDIA assumption appears in two places. Change both for a machine without an NVIDIA GPU:
 
 - Leave `../../nvidia` out of the host's `imports`.
-- `modules/home-manager/gui/hyprland/hyprland.nix` sets the NVIDIA environment variables
-  (`LIBVA_DRIVER_NAME`, `GBM_BACKEND`, `__GLX_VENDOR_LIBRARY_NAME`) unconditionally. Make them
-  conditional on an option, or remove them for that host.
+- Set `hyprland_nvidia = false;` in the host's home profile. `user/cyberdan/common.nix` turns it
+  on for every cyberdan machine; it controls the NVIDIA environment variables
+  (`LIBVA_DRIVER_NAME`, `GBM_BACKEND`, `__GLX_VENDOR_LIBRARY_NAME`).
 
 ---
 
@@ -333,8 +333,11 @@ A few modules declare their own options so host profiles can tune them:
 | ---------------------------- | ------------------------------ | --------------------- | --------------------------------------------------------- | ----------------------- |
 | `hyprland_monitor`           | `gui/hyprland/hyprland.nix`    | list of attrsets      | `[{ output = ""; mode = "highrr"; position = "auto"; scale = "1"; }]` | —         |
 | `hyprland_input_sensitivity` | `gui/hyprland/hyprland.nix`    | float                 | `-0.1`                                                    | `laptop` (`-0.6`)       |
-| `hyprland_startup_apps`      | `gui/hyprland/hyprland.nix`    | list of `{ command; rules; }` | `[ ]`                                                    | `desktop`, `laptop`     |
+| `hyprland_startup_apps`      | `gui/hyprland/hyprland.nix`    | list of `{ command; rules; }` | `[ ]`                                                    | `cyberdan/common.nix`   |
+| `hyprland_nvidia`            | `gui/hyprland/hyprland.nix`    | bool                  | `false`                                                   | `cyberdan/common.nix` (`true`) |
+| `hyprland_devices`           | `gui/hyprland/hyprland.nix`    | list of attrsets      | `[ ]`                                                     | `laptop` (touchpad)     |
 | `waybar_font_size`           | `gui/hyprland/waybar.nix`      | str (pt)              | `"12"`                                                    | `desktop` (`"16"`)      |
+| `catppuccin_palette`         | `common/theme.nix`             | attrs (read-only)     | colors of the active flavor                               | —                       |
 
 `hyprland_startup_apps` runs in Hyprland's `hyprland.start` handler, after waybar, which always
 starts. Each entry becomes `hl.exec_cmd(command, rules)`. `rules` is optional and takes window
@@ -441,7 +444,7 @@ helix's `PATH` only, **not** your shell's:
 | Terraform                    | `terraform-ls`, `terraform`                   |
 | CUE                          | `cuelsp`                                      |
 
-Go (`goimports`), Python (`pyright`, `ruff-lsp`), OCaml (`ocamlformat`), and Haskell have
+Go (`goimports`), Python (`pyright`, `ruff`), OCaml (`ocamlformat`), and Haskell have
 language settings, but their tools are **not** installed globally. Provide them from each
 project's dev shell (direnv + `use flake`).
 
@@ -686,9 +689,9 @@ rejects the call.
 - **System:** `catppuccin.tty.enable` colors the Linux console.
 - **Cursors:** Catppuccin `dark` cursors through `home.pointerCursor` (Linux profiles).
 - **GTK:** GTK 3 and GTK 4 share the Catppuccin theme.
-- **Custom palette use:** `waybar.nix` and `fish.nix` read
-  `${config.catppuccin.sources.palette}/palette.json` to color waybar icons and every tide prompt
-  segment. A flavor change carries through to them automatically.
+- **Custom palette use:** `common/theme.nix` exposes the active flavor's colors as the read-only
+  `config.catppuccin_palette` option. `waybar.nix` and `fish.nix` use it to color waybar icons and
+  every tide prompt segment. A flavor change carries through to them automatically.
 - **Exception:** `catppuccin.delta.enable = false`. delta keeps its own syntax theme.
 - **Fonts:** JetBrainsMono Nerd Font Mono in kitty, waybar, tofi, and mako.
 

@@ -9,11 +9,6 @@
   };
 
   waybar_font_size = "16";
-  hyprland_startup_apps =
-    [
-      { command = "firefox"; rules.workspace = "1 silent"; }
-      { command = "kitty"; rules.workspace = "2 silent"; }
-    ];
 
   imports =
     [

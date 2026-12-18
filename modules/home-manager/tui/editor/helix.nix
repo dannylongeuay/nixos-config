@@ -91,11 +91,8 @@
         pyright.config.python.analysis = {
           typeCheckingMode = "basic";
         };
-        ruff = {
-          command = "ruff-lsp";
-          config.settings = {
-            args = [ "--ignore" "E501" ];
-          };
+        ruff.config.settings.lint = {
+          ignore = [ "E501" ];
         };
       };
     };

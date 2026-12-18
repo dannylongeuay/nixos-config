@@ -106,10 +106,7 @@ in
           { leaf = "windowsMove"; enabled = true; speed = 10; bezier = "easeInOutBack"; style = "slide"; }
           { leaf = "specialWorkspace"; enabled = true; speed = 5; bezier = "easeInOutCirc"; style = "slidevert"; }
         ];
-        device = {
-          name = "dll0945:00-04f3:311c-touchpad";
-          sensitivity = 0.1;
-        };
+        device = config.hyprland_devices;
         on = {
           _args = [
             "hyprland.start"
@@ -160,32 +157,13 @@ in
             ];
           }
         ];
-        env = [
-          {
-            _args = [
-              "LIBVA_DRIVER_NAME"
-              "nvidia"
-            ];
-          }
-          {
-            _args = [
-              "XDG_SESSION_TYPE"
-              "wayland"
-            ];
-          }
-          {
-            _args = [
-              "GBM_BACKEND"
-              "nvidia-drm"
-            ];
-          }
-          {
-            _args = [
-              "__GLX_VENDOR_LIBRARY_NAME"
-              "nvidia"
-            ];
-          }
-        ];
+        env = map (e: { _args = e; }) ([
+          [ "XDG_SESSION_TYPE" "wayland" ]
+        ] ++ lib.optionals config.hyprland_nvidia [
+          [ "LIBVA_DRIVER_NAME" "nvidia" ]
+          [ "GBM_BACKEND" "nvidia-drm" ]
+          [ "__GLX_VENDOR_LIBRARY_NAME" "nvidia" ]
+        ]);
         window_rule = [
           {
             match = {
@@ -280,6 +258,17 @@ in
     hyprland_input_sensitivity = lib.mkOption {
       type = lib.types.float;
       default = -0.1;
+    };
+    hyprland_nvidia = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Set the environment variables Hyprland needs on the proprietary NVIDIA driver.";
+    };
+    hyprland_devices = lib.mkOption {
+      type = lib.types.listOf (lib.types.attrsOf (lib.types.oneOf [ lib.types.str lib.types.int lib.types.float lib.types.bool ]));
+      default = [ ];
+      example = [{ name = "dll0945:00-04f3:311c-touchpad"; sensitivity = 0.1; }];
+      description = "Per-device input settings (one hl.device call each).";
     };
   };
 }

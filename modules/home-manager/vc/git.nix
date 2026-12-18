@@ -33,21 +33,20 @@
       };
       functions = {
         _gcm = /* fish */ ''
-          argparse h/help b/breaking -- $argv
+          argparse h/help b/breaking -- $argv; or return
           set -l breaking ""
-          set -l cmd
           if set -q _flag_breaking
               set breaking '!'
           end
           switch (count $argv)
               case 4
-                  set cmd git commit -m "\"$argv[1]($argv[3])$breaking: $argv[2] $argv[4..-1]\""
+                  git commit -m "$argv[1]($argv[3])$breaking: $argv[2] $argv[4]"
               case 3
-                  set cmd git commit -m "\"$argv[1](*)$breaking: $argv[2] $argv[3..-1]\""
+                  git commit -m "$argv[1](*)$breaking: $argv[2] $argv[3]"
               case '*'
-                  set cmd echo "Incorrect number of arguments"
+                  echo "Incorrect number of arguments" >&2
+                  return 1
           end
-          eval $cmd
         '';
         gfeat = /* fish */ ''_gcm feat ":sparkles:" $argv'';
         gfix = /* fish */ ''_gcm fix ":bug:" $argv'';
