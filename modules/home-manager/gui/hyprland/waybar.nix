@@ -38,7 +38,10 @@ in
             format = "${coloredIcon "{icon}" "rosewater"} {volume:3}%";
             format-muted = "${coloredIcon "" "red"} {volume:3}%";
             format-icons = {
-              default = [ "" "" ];
+              default = [
+                ""
+                ""
+              ];
             };
             scroll-step = 5;
             on-click = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
@@ -46,17 +49,17 @@ in
           network = {
             format = "${coloredIcon "󱂇" "blue"} {bandwidthTotalBytes:>1}";
             format-wifi = "${coloredIcon "" "blue"} {icon}";
-            format-icons =
-              [
-                "${coloredIcon "󰣾" "overlay2"}"
-                "${coloredIcon "󰣴" "red"}"
-                "${coloredIcon "󰣶" "peach"}"
-                "${coloredIcon "󰣸" "yellow"}"
-                "${coloredIcon "󰣺" "green"}"
-              ];
-            tooltip-format = ''UP: {bandwidthDownBytes:<1} | DOWN: {bandwidthUpBytes:<1}
-IF: {ifname} | IP: {ipaddr} | GW: {gwaddr}
-SSID: {essid:10} | STRENGTH: {signalStrength}% | FREQ: {frequency}'';
+            format-icons = [
+              "${coloredIcon "󰣾" "overlay2"}"
+              "${coloredIcon "󰣴" "red"}"
+              "${coloredIcon "󰣶" "peach"}"
+              "${coloredIcon "󰣸" "yellow"}"
+              "${coloredIcon "󰣺" "green"}"
+            ];
+            tooltip-format = ''
+              UP: {bandwidthDownBytes:<1} | DOWN: {bandwidthUpBytes:<1}
+              IF: {ifname} | IP: {ipaddr} | GW: {gwaddr}
+              SSID: {essid:10} | STRENGTH: {signalStrength}% | FREQ: {frequency}'';
             interval = 5;
           };
           temperature = {
@@ -81,20 +84,25 @@ SSID: {essid:10} | STRENGTH: {signalStrength}% | FREQ: {frequency}'';
           };
           battery = {
             format = "${coloredIcon "{icon}" "green"} {capacity:3}%";
-            format-icons = [ "" "" "" "" "" ];
+            format-icons = [
+              ""
+              ""
+              ""
+              ""
+              ""
+            ];
           };
           clock = {
             format = "${coloredIcon "" "lavender"} {:%R (%Z)}";
             format-alt = "${coloredIcon "" "lavender"} {:%A %F %R (%Z)}";
             tooltip-format = "{tz_list}";
-            timezones =
-              [
-                "America/New_York"
-                "America/Chicago"
-                "America/Los_Angeles"
-                "Etc/UTC"
-                "Asia/Tokyo"
-              ];
+            timezones = [
+              "America/New_York"
+              "America/Chicago"
+              "America/Los_Angeles"
+              "Etc/UTC"
+              "Asia/Tokyo"
+            ];
           };
         };
       };
@@ -144,7 +152,7 @@ SSID: {essid:10} | STRENGTH: {signalStrength}% | FREQ: {frequency}'';
           border-radius: 0.5em;
           color: @overlay1;
         }
-     
+
         #workspaces button.active {
           background-color: @mauve;
           color: @surface0

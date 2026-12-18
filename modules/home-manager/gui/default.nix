@@ -1,10 +1,9 @@
 {
-  imports =
-    [
-      ./hyprland
-      ./packages.nix
-      ./terminal
-      ./theme.nix
-      ./zathura.nix
-    ];
+  imports = [
+    ./hyprland
+    ./packages.nix
+    ./terminal
+    ./theme.nix
+    ./zathura.nix
+  ];
 }

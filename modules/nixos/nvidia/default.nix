@@ -1,7 +1,6 @@
 {
-  imports =
-    [
-      ./hardware.nix
-      ./services.nix
-    ];
+  imports = [
+    ./hardware.nix
+    ./services.nix
+  ];
 }

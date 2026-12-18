@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   palette = config.catppuccin_palette;
@@ -12,17 +17,16 @@ in
   };
   programs.fish = {
     enable = true;
-    plugins = with pkgs.fishPlugins;
-      [
-        {
-          name = "fzf.fish";
-          src = fzf-fish.src;
-        }
-        {
-          name = "tide";
-          src = tide.src;
-        }
-      ];
+    plugins = with pkgs.fishPlugins; [
+      {
+        name = "fzf.fish";
+        src = fzf-fish.src;
+      }
+      {
+        name = "tide";
+        src = tide.src;
+      }
+    ];
     functions = {
       fish_title = {
         body = /* fish */ ''

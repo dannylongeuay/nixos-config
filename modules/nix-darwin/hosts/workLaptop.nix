@@ -10,20 +10,18 @@
     Minute = 0;
   };
 
-  environment.systemPackages = with pkgs;
-    [
-      nh
-    ];
+  environment.systemPackages = with pkgs; [
+    nh
+  ];
 
   homebrew = {
     enable = true;
-    casks =
-      [
-        "nikitabobko/tap/aerospace"
-        "doll"
-        "raycast"
-        "stats"
-      ];
+    casks = [
+      "nikitabobko/tap/aerospace"
+      "doll"
+      "raycast"
+      "stats"
+    ];
     onActivation = {
       autoUpdate = true;
       cleanup = "uninstall";
@@ -58,11 +56,10 @@
     };
   };
 
-  imports =
-    [
-      ../../nixos/common/environment.nix
-      ../../nixos/common/fonts.nix
-      ../../nixos/common/nix.nix
-      ../../nixos/common/programs.nix
-    ];
+  imports = [
+    ../../nixos/common/environment.nix
+    ../../nixos/common/fonts.nix
+    ../../nixos/common/nix.nix
+    ../../nixos/common/programs.nix
+  ];
 }

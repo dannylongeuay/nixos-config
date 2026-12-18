@@ -14,11 +14,16 @@
   home.stateVersion = "23.11";
   home.pointerCursor.enable = true;
 
-  hyprland_startup_apps =
-    [
-      { command = "firefox"; rules.workspace = "1 silent"; }
-      { command = "kitty"; rules.workspace = "2 silent"; }
-    ];
+  hyprland_startup_apps = [
+    {
+      command = "firefox";
+      rules.workspace = "1 silent";
+    }
+    {
+      command = "kitty";
+      rules.workspace = "2 silent";
+    }
+  ];
 
   imports = [
     ../../common

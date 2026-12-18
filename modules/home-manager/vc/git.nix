@@ -51,7 +51,7 @@
         gfeat = /* fish */ ''_gcm feat ":sparkles:" $argv'';
         gfix = /* fish */ ''_gcm fix ":bug:" $argv'';
         gperf = /* fish */ ''_gcm perf ":zap:" $argv'';
-        gchore = /* fish */''_gcm chore ":wrench:" $argv'';
+        gchore = /* fish */ ''_gcm chore ":wrench:" $argv'';
         grefactor = /* fish */ ''_gcm refactor ":recycle:" $argv'';
         gstyle = /* fish */ ''_gcm style ":art:" $argv'';
         gdocs = /* fish */ ''_gcm docs ":pencil:" $argv'';

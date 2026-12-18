@@ -8,7 +8,8 @@
   };
 
   config.catppuccin_palette =
-    (lib.importJSON "${config.catppuccin.sources.palette}/palette.json").${config.catppuccin.flavor}.colors;
+    (lib.importJSON "${config.catppuccin.sources.palette}/palette.json")
+    .${config.catppuccin.flavor}.colors;
 
   config.catppuccin = {
     autoEnable = true;

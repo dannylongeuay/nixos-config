@@ -1,8 +1,7 @@
 {
-  imports =
-    [
-      ./editor
-      ./programs.nix
-      ./yazi.nix
-    ];
+  imports = [
+    ./editor
+    ./programs.nix
+    ./yazi.nix
+  ];
 }

@@ -13,22 +13,21 @@ in
           before_sleep_cmd = "loginctl lock-session";
           after_sleep_cmd = dpms "enable";
         };
-        listener =
-          [
-            {
-              timeout = 300;
-              on-timeout = "loginctl lock-session";
-            }
-            {
-              timeout = 330;
-              on-timeout = dpms "disable";
-              on-resume = dpms "enable";
-            }
-          ]
-          ++ lib.optional (config.hypridle_suspend_timeout != null) {
-            timeout = config.hypridle_suspend_timeout;
-            on-timeout = "systemctl suspend";
-          };
+        listener = [
+          {
+            timeout = 300;
+            on-timeout = "loginctl lock-session";
+          }
+          {
+            timeout = 330;
+            on-timeout = dpms "disable";
+            on-resume = dpms "enable";
+          }
+        ]
+        ++ lib.optional (config.hypridle_suspend_timeout != null) {
+          timeout = config.hypridle_suspend_timeout;
+          on-timeout = "systemctl suspend";
+        };
       };
     };
   };

@@ -1,10 +1,9 @@
 { pkgs, ... }:
 
 {
-  home.packages = with pkgs;
-    [
-      hyprshot
-      hyprcursor
-      wl-clipboard
-    ];
+  home.packages = with pkgs; [
+    hyprshot
+    hyprcursor
+    wl-clipboard
+  ];
 }

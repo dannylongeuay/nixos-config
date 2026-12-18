@@ -1,7 +1,6 @@
 {
-  imports =
-    [
-      ./pipewire.nix
-      ./security.nix
-    ];
+  imports = [
+    ./pipewire.nix
+    ./security.nix
+  ];
 }

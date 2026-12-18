@@ -15,10 +15,23 @@
     claude-code.url = "github:sadjow/claude-code-nix";
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-darwin, catppuccin, claude-code, ... }:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      nix-darwin,
+      catppuccin,
+      claude-code,
+      ...
+    }:
     let
       system = "x86_64-linux";
-      pkgs = import nixpkgs { system = system; config.allowUnfree = true; overlays = [ claude-code.overlays.default ]; };
+      pkgs = import nixpkgs {
+        system = system;
+        config.allowUnfree = true;
+        overlays = [ claude-code.overlays.default ];
+      };
       lib = nixpkgs.lib;
     in
     {
@@ -44,55 +57,53 @@
       nixosConfigurations.desktop = lib.nixosSystem {
         inherit system;
         inherit pkgs;
-        modules =
-          [
-            ./modules/nixos/hosts/desktop
-            catppuccin.nixosModules.catppuccin
-          ];
+        modules = [
+          ./modules/nixos/hosts/desktop
+          catppuccin.nixosModules.catppuccin
+        ];
       };
       homeConfigurations."cyberdan@desktop" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        modules =
-          [
-            ./modules/home-manager/user/cyberdan/desktop.nix
-            catppuccin.homeModules.catppuccin
-            {
-              home.packages = [ pkgs.claude-code ];
-            }
-          ];
+        modules = [
+          ./modules/home-manager/user/cyberdan/desktop.nix
+          catppuccin.homeModules.catppuccin
+          {
+            home.packages = [ pkgs.claude-code ];
+          }
+        ];
       };
 
       nixosConfigurations.laptop = lib.nixosSystem {
         inherit system;
         inherit pkgs;
-        modules =
-          [
-            ./modules/nixos/hosts/laptop
-            catppuccin.nixosModules.catppuccin
-          ];
+        modules = [
+          ./modules/nixos/hosts/laptop
+          catppuccin.nixosModules.catppuccin
+        ];
       };
       homeConfigurations."cyberdan@laptop" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        modules =
-          [
-            ./modules/home-manager/user/cyberdan/laptop.nix
-            catppuccin.homeModules.catppuccin
-            {
-              home.packages = [ pkgs.claude-code ];
-            }
-          ];
+        modules = [
+          ./modules/home-manager/user/cyberdan/laptop.nix
+          catppuccin.homeModules.catppuccin
+          {
+            home.packages = [ pkgs.claude-code ];
+          }
+        ];
       };
 
       darwinConfigurations.workLaptop = nix-darwin.lib.darwinSystem {
         modules = [ ./modules/nix-darwin/hosts/workLaptop.nix ];
       };
       homeConfigurations.workUser = home-manager.lib.homeManagerConfiguration {
-        pkgs = import nixpkgs { system = "aarch64-darwin"; config.allowUnfree = true; };
-        modules =
-          [
-            ./modules/home-manager/user/daniel.longeuay/workLaptop.nix
-            catppuccin.homeModules.catppuccin
-          ];
+        pkgs = import nixpkgs {
+          system = "aarch64-darwin";
+          config.allowUnfree = true;
+        };
+        modules = [
+          ./modules/home-manager/user/daniel.longeuay/workLaptop.nix
+          catppuccin.homeModules.catppuccin
+        ];
       };
     };
 }

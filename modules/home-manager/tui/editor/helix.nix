@@ -15,24 +15,23 @@
         inline-diagnostics.cursor-line = "hint";
       };
     };
-    extraPackages = with pkgs;
-      [
-        cuelsp
-        deno
-        dockerfile-language-server
-        jq-lsp
-        ltex-ls-plus
-        lua-language-server
-        marksman
-        nil
-        nixfmt
-        bash-language-server
-        taplo
-        terraform
-        terraform-ls
-        vscode-langservers-extracted
-        yaml-language-server
-      ];
+    extraPackages = with pkgs; [
+      cuelsp
+      deno
+      dockerfile-language-server
+      jq-lsp
+      ltex-ls-plus
+      lua-language-server
+      marksman
+      nil
+      nixfmt
+      bash-language-server
+      taplo
+      terraform
+      terraform-ls
+      vscode-langservers-extracted
+      yaml-language-server
+    ];
     languages = {
       language = [
         {
@@ -47,7 +46,10 @@
         }
         {
           name = "markdown";
-          language-servers = [ "marksman" "ltex-ls-plus" ];
+          language-servers = [
+            "marksman"
+            "ltex-ls-plus"
+          ];
           formatter = {
             command = "deno";
             args = [
@@ -61,7 +63,10 @@
         }
         {
           name = "python";
-          language-servers = [ "pyright" "ruff" ];
+          language-servers = [
+            "pyright"
+            "ruff"
+          ];
           auto-format = true;
         }
         {

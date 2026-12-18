@@ -43,20 +43,18 @@
     };
   };
 
-  home.packages = with pkgs;
-    [
-      aws-nuke
-      glab
-      sops
-      gcx
-    ];
+  home.packages = with pkgs; [
+    aws-nuke
+    glab
+    sops
+    gcx
+  ];
 
-  imports =
-    [
-      ../../common
-      ../../gui/terminal/kitty.nix
-      ../../shell
-      ../../tui
-      ../../vc
-    ];
+  imports = [
+    ../../common
+    ../../gui/terminal/kitty.nix
+    ../../shell
+    ../../tui
+    ../../vc
+  ];
 }

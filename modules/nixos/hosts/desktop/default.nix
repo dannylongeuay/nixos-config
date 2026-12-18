@@ -6,12 +6,11 @@
 
   nix.gc.dates = "03:00";
 
-  imports =
-    [
-      ./hardware-configuration.nix
-      ../../common
-      ../../gui
-      ../../nvidia
-      ../../sound
-    ];
+  imports = [
+    ./hardware-configuration.nix
+    ../../common
+    ../../gui
+    ../../nvidia
+    ../../sound
+  ];
 }

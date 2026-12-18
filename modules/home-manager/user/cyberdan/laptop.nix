@@ -11,10 +11,12 @@
   hyprland_input_sensitivity = -0.6;
   hypridle_suspend_timeout = 900;
   hyprland_devices = [
-    { name = "dll0945:00-04f3:311c-touchpad"; sensitivity = 0.1; }
+    {
+      name = "dll0945:00-04f3:311c-touchpad";
+      sensitivity = 0.1;
+    }
   ];
-  imports =
-    [
-      ./common.nix
-    ];
+  imports = [
+    ./common.nix
+  ];
 }

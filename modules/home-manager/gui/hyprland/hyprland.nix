@@ -31,24 +31,38 @@ let
     resizeOpts = opts: lua "hl.dsp.window.resize({ ${opts} })";
   };
 
-  bind = keys: dispatcher: { _args = [ keys dispatcher ]; };
-  bindOpts = keys: dispatcher: opts: { _args = [ keys dispatcher opts ]; };
+  bind = keys: dispatcher: {
+    _args = [
+      keys
+      dispatcher
+    ];
+  };
+  bindOpts = keys: dispatcher: opts: {
+    _args = [
+      keys
+      dispatcher
+      opts
+    ];
+  };
 
   toLua = lib.generators.toLua { multiline = false; };
-  startupExec = app:
-    if app.rules == { }
-    then "hl.exec_cmd(${toLua app.command})"
-    else "hl.exec_cmd(${toLua app.command}, ${toLua app.rules})";
+  startupExec =
+    app:
+    if app.rules == { } then
+      "hl.exec_cmd(${toLua app.command})"
+    else
+      "hl.exec_cmd(${toLua app.command}, ${toLua app.rules})";
 
-  workspaceBinds = lib.concatMap
-    (i:
-      let key = toString (lib.mod i 10);
-      in [
-        (bind "SUPER + ${key}" (dsp.focusWorkspace i))
-        (bind "SUPER + SHIFT + ${key}" (dsp.moveToWorkspace i))
-      ]
-    )
-    (lib.range 1 10);
+  workspaceBinds = lib.concatMap (
+    i:
+    let
+      key = toString (lib.mod i 10);
+    in
+    [
+      (bind "SUPER + ${key}" (dsp.focusWorkspace i))
+      (bind "SUPER + SHIFT + ${key}" (dsp.moveToWorkspace i))
+    ]
+  ) (lib.range 1 10);
 in
 {
   config = {
@@ -93,18 +107,35 @@ in
             repeat_rate = 32;
             repeat_delay = 200;
           };
-          dwindle =
-            {
-              force_split = 2;
-            };
+          dwindle = {
+            force_split = 2;
+          };
           cursor = {
             no_hardware_cursors = true;
           };
         };
         animation = [
-          { leaf = "windowsIn"; enabled = true; speed = 10; bezier = "easeInOutQuart"; style = "popin"; }
-          { leaf = "windowsMove"; enabled = true; speed = 10; bezier = "easeInOutBack"; style = "slide"; }
-          { leaf = "specialWorkspace"; enabled = true; speed = 5; bezier = "easeInOutCirc"; style = "slidevert"; }
+          {
+            leaf = "windowsIn";
+            enabled = true;
+            speed = 10;
+            bezier = "easeInOutQuart";
+            style = "popin";
+          }
+          {
+            leaf = "windowsMove";
+            enabled = true;
+            speed = 10;
+            bezier = "easeInOutBack";
+            style = "slide";
+          }
+          {
+            leaf = "specialWorkspace";
+            enabled = true;
+            speed = 5;
+            bezier = "easeInOutCirc";
+            style = "slidevert";
+          }
         ];
         device = config.hyprland_devices;
         on = {
@@ -157,13 +188,28 @@ in
             ];
           }
         ];
-        env = map (e: { _args = e; }) ([
-          [ "XDG_SESSION_TYPE" "wayland" ]
-        ] ++ lib.optionals config.hyprland_nvidia [
-          [ "LIBVA_DRIVER_NAME" "nvidia" ]
-          [ "GBM_BACKEND" "nvidia-drm" ]
-          [ "__GLX_VENDOR_LIBRARY_NAME" "nvidia" ]
-        ]);
+        env = map (e: { _args = e; }) (
+          [
+            [
+              "XDG_SESSION_TYPE"
+              "wayland"
+            ]
+          ]
+          ++ lib.optionals config.hyprland_nvidia [
+            [
+              "LIBVA_DRIVER_NAME"
+              "nvidia"
+            ]
+            [
+              "GBM_BACKEND"
+              "nvidia-drm"
+            ]
+            [
+              "__GLX_VENDOR_LIBRARY_NAME"
+              "nvidia"
+            ]
+          ]
+        );
         window_rule = [
           {
             match = {
@@ -178,82 +224,111 @@ in
             opacity = "0.95 override 0.85 override";
           }
         ];
-        bind =
-          [
-            (bind "SUPER + T" (dsp.exec "kitty"))
-            (bind "SUPER + CTRL + B" (dsp.exec "firefox"))
-            (bind "SUPER + SPACE" (dsp.exec "tofi-drun | xargs hyprctl dispatch exec --"))
-            (bind "SUPER + CTRL + SPACE" (dsp.exec "tofi-run | xargs hyprctl dispatch exec --"))
+        bind = [
+          (bind "SUPER + T" (dsp.exec "kitty"))
+          (bind "SUPER + CTRL + B" (dsp.exec "firefox"))
+          (bind "SUPER + SPACE" (dsp.exec "tofi-drun | xargs hyprctl dispatch exec --"))
+          (bind "SUPER + CTRL + SPACE" (dsp.exec "tofi-run | xargs hyprctl dispatch exec --"))
 
-            (bind "SUPER + Q" dsp.close)
+          (bind "SUPER + Q" dsp.close)
 
-            (bind "SUPER + CTRL + Q" dsp.exit)
-            (bind "SUPER + ESCAPE" (dsp.exec "sleep 1 && hyprctl dispatch 'hl.dsp.dpms({ action = \\\"disable\\\" })' && hyprlock"))
-            (bind "PRINT" (dsp.exec "hyprshot -m region"))
+          (bind "SUPER + CTRL + Q" dsp.exit)
+          (bind "SUPER + ESCAPE" (
+            dsp.exec "sleep 1 && hyprctl dispatch 'hl.dsp.dpms({ action = \\\"disable\\\" })' && hyprlock"
+          ))
+          (bind "PRINT" (dsp.exec "hyprshot -m region"))
 
-            (bind "SUPER + SHIFT + W" (dsp.exec "pkill waybar; waybar"))
+          (bind "SUPER + SHIFT + W" (dsp.exec "pkill waybar; waybar"))
 
-            (bind "SUPER + CTRL + F" dsp.float)
-            (bind "SUPER + SHIFT + F" dsp.fullscreen)
+          (bind "SUPER + CTRL + F" dsp.float)
+          (bind "SUPER + SHIFT + F" dsp.fullscreen)
 
-            (bind "SUPER + H" (dsp.focus "left"))
-            (bind "SUPER + J" (dsp.focus "down"))
-            (bind "SUPER + K" (dsp.focus "up"))
-            (bind "SUPER + L" (dsp.focus "right"))
+          (bind "SUPER + H" (dsp.focus "left"))
+          (bind "SUPER + J" (dsp.focus "down"))
+          (bind "SUPER + K" (dsp.focus "up"))
+          (bind "SUPER + L" (dsp.focus "right"))
 
-            (bind "SUPER + CTRL + H" (dsp.swap "left"))
-            (bind "SUPER + CTRL + J" (dsp.swap "down"))
-            (bind "SUPER + CTRL + K" (dsp.swap "up"))
-            (bind "SUPER + CTRL + L" (dsp.swap "right"))
+          (bind "SUPER + CTRL + H" (dsp.swap "left"))
+          (bind "SUPER + CTRL + J" (dsp.swap "down"))
+          (bind "SUPER + CTRL + K" (dsp.swap "up"))
+          (bind "SUPER + CTRL + L" (dsp.swap "right"))
 
-            (bind "SUPER + ALT + H" (dsp.resizeOpts "x = -100, y = 0, relative = true"))
-            (bind "SUPER + ALT + J" (dsp.resizeOpts "x = 0, y = 100, relative = true"))
-            (bind "SUPER + ALT + K" (dsp.resizeOpts "x = 0, y = -100, relative = true"))
-            (bind "SUPER + ALT + L" (dsp.resizeOpts "x = 100, y = 0, relative = true"))
+          (bind "SUPER + ALT + H" (dsp.resizeOpts "x = -100, y = 0, relative = true"))
+          (bind "SUPER + ALT + J" (dsp.resizeOpts "x = 0, y = 100, relative = true"))
+          (bind "SUPER + ALT + K" (dsp.resizeOpts "x = 0, y = -100, relative = true"))
+          (bind "SUPER + ALT + L" (dsp.resizeOpts "x = 100, y = 0, relative = true"))
 
-            (bind "SUPER + RETURN" (dsp.toggleSpecial "magic"))
+          (bind "SUPER + RETURN" (dsp.toggleSpecial "magic"))
 
-            (bindOpts "SUPER + BACKSPACE" (dsp.exec "sleep 1 && hyprctl dispatch 'hl.dsp.dpms({ action = \\\"enable\\\" })'") { locked = true; })
-            (bindOpts "XF86AudioMute" (dsp.exec "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle") { locked = true; })
-            (bindOpts "XF86MonBrightnessUp" (dsp.exec "brightnessctl s +10%") { locked = true; })
-            (bindOpts "XF86MonBrightnessDown" (dsp.exec "brightnessctl s 10%-") { locked = true; })
+          (bindOpts "SUPER + BACKSPACE"
+            (dsp.exec "sleep 1 && hyprctl dispatch 'hl.dsp.dpms({ action = \\\"enable\\\" })'")
+            { locked = true; }
+          )
+          (bindOpts "XF86AudioMute" (dsp.exec "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle") {
+            locked = true;
+          })
+          (bindOpts "XF86MonBrightnessUp" (dsp.exec "brightnessctl s +10%") { locked = true; })
+          (bindOpts "XF86MonBrightnessDown" (dsp.exec "brightnessctl s 10%-") { locked = true; })
 
-            (bindOpts "XF86AudioRaiseVolume" (dsp.exec "wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 5%+") { locked = true; repeating = true; })
-            (bindOpts "XF86AudioLowerVolume" (dsp.exec "wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 5%-") { locked = true; repeating = true; })
+          (bindOpts "XF86AudioRaiseVolume" (dsp.exec "wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 5%+")
+            {
+              locked = true;
+              repeating = true;
+            }
+          )
+          (bindOpts "XF86AudioLowerVolume" (dsp.exec "wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 5%-")
+            {
+              locked = true;
+              repeating = true;
+            }
+          )
 
-            (bindOpts "SUPER + mouse:272" dsp.drag { mouse = true; })
-            (bindOpts "SUPER + mouse:273" dsp.resize { mouse = true; })
-          ] ++ workspaceBinds;
+          (bindOpts "SUPER + mouse:272" dsp.drag { mouse = true; })
+          (bindOpts "SUPER + mouse:273" dsp.resize { mouse = true; })
+        ]
+        ++ workspaceBinds;
       };
     };
   };
   options = {
     hyprland_startup_apps = lib.mkOption {
       description = "Programs launched when Hyprland starts (after waybar).";
-      type = lib.types.listOf (lib.types.submodule {
-        options = {
-          command = lib.mkOption {
-            type = lib.types.str;
-            description = "Shell command to run.";
+      type = lib.types.listOf (
+        lib.types.submodule {
+          options = {
+            command = lib.mkOption {
+              type = lib.types.str;
+              description = "Shell command to run.";
+            };
+            rules = lib.mkOption {
+              type = lib.types.attrsOf (
+                lib.types.oneOf [
+                  lib.types.str
+                  lib.types.int
+                  lib.types.bool
+                ]
+              );
+              default = { };
+              example = {
+                workspace = "1 silent";
+              };
+              description = "Window rules for the spawned program (the hl.exec_cmd rules table).";
+            };
           };
-          rules = lib.mkOption {
-            type = lib.types.attrsOf (lib.types.oneOf [ lib.types.str lib.types.int lib.types.bool ]);
-            default = { };
-            example = { workspace = "1 silent"; };
-            description = "Window rules for the spawned program (the hl.exec_cmd rules table).";
-          };
-        };
-      });
+        }
+      );
       default = [ ];
     };
     hyprland_monitor = lib.mkOption {
       type = lib.types.listOf (lib.types.attrsOf lib.types.str);
-      default = [{
-        output = "";
-        mode = "highrr";
-        position = "auto";
-        scale = "1";
-      }];
+      default = [
+        {
+          output = "";
+          mode = "highrr";
+          position = "auto";
+          scale = "1";
+        }
+      ];
     };
     hyprland_input_sensitivity = lib.mkOption {
       type = lib.types.float;
@@ -265,9 +340,23 @@ in
       description = "Set the environment variables Hyprland needs on the proprietary NVIDIA driver.";
     };
     hyprland_devices = lib.mkOption {
-      type = lib.types.listOf (lib.types.attrsOf (lib.types.oneOf [ lib.types.str lib.types.int lib.types.float lib.types.bool ]));
+      type = lib.types.listOf (
+        lib.types.attrsOf (
+          lib.types.oneOf [
+            lib.types.str
+            lib.types.int
+            lib.types.float
+            lib.types.bool
+          ]
+        )
+      );
       default = [ ];
-      example = [{ name = "dll0945:00-04f3:311c-touchpad"; sensitivity = 0.1; }];
+      example = [
+        {
+          name = "dll0945:00-04f3:311c-touchpad";
+          sensitivity = 0.1;
+        }
+      ];
       description = "Per-device input settings (one hl.device call each).";
     };
   };

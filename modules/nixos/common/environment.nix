@@ -1,9 +1,8 @@
 { pkgs, ... }:
 
 {
-  environment.systemPackages = with pkgs;
-    [
-      helix
-      vim
-    ];
+  environment.systemPackages = with pkgs; [
+    helix
+    vim
+  ];
 }

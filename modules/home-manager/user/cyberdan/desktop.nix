@@ -12,8 +12,7 @@
   # the NVIDIA GPU drives the display; the laptop uses PRIME offload instead
   hyprland_nvidia = true;
 
-  imports =
-    [
-      ./common.nix
-    ];
+  imports = [
+    ./common.nix
+  ];
 }

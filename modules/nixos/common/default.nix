@@ -1,20 +1,19 @@
 {
-  imports =
-    [
-      ./boot.nix
-      ./console.nix
-      ./environment.nix
-      ./i18n.nix
-      ./fonts.nix
-      ./networking.nix
-      ./nh.nix
-      ./nix.nix
-      ./programs.nix
-      ./services.nix
-      ./system.nix
-      ./time.nix
-      ./user.nix
-      ./virtualization.nix
-      ./xserver.nix
-    ];
+  imports = [
+    ./boot.nix
+    ./console.nix
+    ./environment.nix
+    ./i18n.nix
+    ./fonts.nix
+    ./networking.nix
+    ./nh.nix
+    ./nix.nix
+    ./programs.nix
+    ./services.nix
+    ./system.nix
+    ./time.nix
+    ./user.nix
+    ./virtualization.nix
+    ./xserver.nix
+  ];
 }

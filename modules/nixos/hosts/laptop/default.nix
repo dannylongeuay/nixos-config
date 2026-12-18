@@ -25,12 +25,11 @@
 
   virtualisation.spiceUSBRedirection.enable = true;
 
-  imports =
-    [
-      ./hardware-configuration.nix
-      ../../common
-      ../../gui
-      ../../nvidia
-      ../../sound
-    ];
+  imports = [
+    ./hardware-configuration.nix
+    ../../common
+    ../../gui
+    ../../nvidia
+    ../../sound
+  ];
 }

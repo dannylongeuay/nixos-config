@@ -1,7 +1,6 @@
 {
-  imports =
-    [
-      ./hyprland
-      ./steam.nix
-    ];
+  imports = [
+    ./hyprland
+    ./steam.nix
+  ];
 }
