@@ -79,7 +79,7 @@ modules/
 │   ├── shell/                    # fish (+tide, fzf.fish), zsh→fish, bat, fzf, zoxide, direnv
 │   ├── tui/                      # helix (+LSPs), yazi, bottom, k9s
 │   ├── gui/                      # Linux desktop: hyprland stack, kitty, zathura, GTK, apps
-│   │   ├── hyprland/             #   hyprland, hyprlock, hyprpaper, waybar, tofi, mako
+│   │   ├── hyprland/             #   hyprland, hypridle, hyprlock, hyprpaper, waybar, tofi, mako
 │   │   └── terminal/kitty.nix    #   kitty (also used on macOS)
 │   ├── vc/                       # git, delta, gh, commit helpers
 │   └── user/
@@ -348,6 +348,7 @@ A few modules declare their own options so host profiles can tune them:
 | `hyprland_nvidia`            | `gui/hyprland/hyprland.nix`    | bool                  | `false`                                                   | `desktop` (`true`)      |
 | `hyprland_devices`           | `gui/hyprland/hyprland.nix`    | list of attrsets      | `[ ]`                                                     | `laptop` (touchpad)     |
 | `waybar_font_size`           | `gui/hyprland/waybar.nix`      | str (pt)              | `"12"`                                                    | `desktop` (`"16"`)      |
+| `hypridle_suspend_timeout`   | `gui/hyprland/hypridle.nix`    | null or int (seconds) | `null` (never suspend)                                    | `laptop` (`900`)        |
 | `catppuccin_palette`         | `common/theme.nix`             | attrs (read-only)     | colors of the active flavor                               | —                       |
 
 `hyprland_startup_apps` runs in Hyprland's `hyprland.start` handler, after waybar, which always
@@ -517,6 +518,7 @@ project's dev shell (direnv + `use flake`).
 | waybar        | —            | Top bar: window, workspaces, audio, temp, disk, CPU, memory, battery, network, multi-timezone clock |
 | tofi          | dmenu / rofi | Full-screen launcher (`tofi-drun` / `tofi-run`)             |
 | hyprlock      | —            | Screen locker                                               |
+| hypridle      | —            | Locks after 5 min idle, screen off at 5.5 min; laptop suspends at 15 min |
 | hyprpaper     | —            | Wallpaper (NixOS Catppuccin Mocha artwork)                  |
 | hyprshot      | —            | Region screenshots                                          |
 | hyprcursor    | —            | Cursor theme backend                                        |
