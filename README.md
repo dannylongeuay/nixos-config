@@ -361,7 +361,7 @@ hyprland_startup_apps = [
 | PipeWire audio                         | ✓       | ✓      | —          |
 | Hyprland desktop + waybar, etc.        | ✓       | ✓      | —          |
 | Steam                                  | ✓       | ✓      | —          |
-| Logitech wireless (Solaar)             | ✓       | —      | —          |
+| Logitech wireless (Solaar)             | ✓       | ✓      | —          |
 | SPICE USB redirection                  | —       | ✓      | —          |
 | Touchpad tuning (`dll0945` device)     | (n/a)   | ✓      | —          |
 | AeroSpace, Raycast, Stats, Doll (brew) | —       | —      | ✓          |
