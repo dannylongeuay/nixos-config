@@ -1,0 +1,4 @@
+# Formatting-only commits, skipped by `git blame` (git config blame.ignoreRevsFile .git-blame-ignore-revs)
+
+# style(*): format with nixfmt
+d67e56a16eae01725bc24331a9140f559d31b34d
