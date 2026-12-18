@@ -14,8 +14,6 @@
   home.stateVersion = "23.11";
   home.pointerCursor.enable = true;
 
-  # both machines run the proprietary NVIDIA driver (modules/nixos/nvidia)
-  hyprland_nvidia = true;
   hyprland_startup_apps =
     [
       { command = "firefox"; rules.workspace = "1 silent"; }

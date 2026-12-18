@@ -296,7 +296,7 @@ build`) when an update looks large.
 
 1. Create `modules/home-manager/user/cyberdan/<host>.nix`, using `laptop.nix` as the model:
    - the `hms` / `nhs` / `nrs` / `nos` fish abbreviations with `<host>` filled in
-   - `hyprland_nvidia = false;` if the machine has no NVIDIA GPU (`common.nix` sets it to `true`)
+   - `hyprland_nvidia = true;` only if an NVIDIA GPU drives the display (not on PRIME laptops)
    - any [custom options](#custom-home-manager-options) that should differ from the defaults
    - `imports = [ ./common.nix ];`
 2. Add an output to `flake.nix`:
@@ -319,9 +319,20 @@ Then run `git add -A` and rebuild both levels.
 The NVIDIA assumption appears in two places. Change both for a machine without an NVIDIA GPU:
 
 - Leave `../../nvidia` out of the host's `imports`.
-- Set `hyprland_nvidia = false;` in the host's home profile. `user/cyberdan/common.nix` turns it
-  on for every cyberdan machine; it controls the NVIDIA environment variables
-  (`LIBVA_DRIVER_NAME`, `GBM_BACKEND`, `__GLX_VENDOR_LIBRARY_NAME`).
+- Leave `hyprland_nvidia` unset in the host's home profile. Only `desktop.nix` turns it on; it
+  sets the NVIDIA environment variables (`LIBVA_DRIVER_NAME`, `GBM_BACKEND`,
+  `__GLX_VENDOR_LIBRARY_NAME`) for every app Hyprland starts.
+
+### Hybrid-graphics laptops (PRIME)
+
+The laptop's Intel GPU drives the display and the NVIDIA GPU is used on demand (PRIME offload,
+set in its `hardware-configuration.nix`). For this to save power:
+
+- Keep `hyprland_nvidia` off, or every app is pushed onto the NVIDIA GPU and it never sleeps.
+- `hosts/laptop/default.nix` turns on NVIDIA fine-grained power management and wraps Steam so it
+  and its games run on the NVIDIA GPU. The GPU stays awake while Steam is open.
+- Run anything else on the NVIDIA GPU with `nvidia-offload <command>`.
+- `cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status` shows `suspended` when it is off.
 
 ---
 
@@ -334,7 +345,7 @@ A few modules declare their own options so host profiles can tune them:
 | `hyprland_monitor`           | `gui/hyprland/hyprland.nix`    | list of attrsets      | `[{ output = ""; mode = "highrr"; position = "auto"; scale = "1"; }]` | —         |
 | `hyprland_input_sensitivity` | `gui/hyprland/hyprland.nix`    | float                 | `-0.1`                                                    | `laptop` (`-0.6`)       |
 | `hyprland_startup_apps`      | `gui/hyprland/hyprland.nix`    | list of `{ command; rules; }` | `[ ]`                                                    | `cyberdan/common.nix`   |
-| `hyprland_nvidia`            | `gui/hyprland/hyprland.nix`    | bool                  | `false`                                                   | `cyberdan/common.nix` (`true`) |
+| `hyprland_nvidia`            | `gui/hyprland/hyprland.nix`    | bool                  | `false`                                                   | `desktop` (`true`)      |
 | `hyprland_devices`           | `gui/hyprland/hyprland.nix`    | list of attrsets      | `[ ]`                                                     | `laptop` (touchpad)     |
 | `waybar_font_size`           | `gui/hyprland/waybar.nix`      | str (pt)              | `"12"`                                                    | `desktop` (`"16"`)      |
 | `catppuccin_palette`         | `common/theme.nix`             | attrs (read-only)     | colors of the active flavor                               | —                       |

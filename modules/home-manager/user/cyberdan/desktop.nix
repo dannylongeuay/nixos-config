@@ -9,6 +9,8 @@
   };
 
   waybar_font_size = "16";
+  # the NVIDIA GPU drives the display; the laptop uses PRIME offload instead
+  hyprland_nvidia = true;
 
   imports =
     [
