@@ -111,10 +111,14 @@ system, so the closure isn't duplicated.
 
 ### Package set
 
-`flake.nix` builds one shared `pkgs` for `x86_64-linux` with `allowUnfree = true` and the
-`claude-code` overlay applied. Both NixOS systems and both Linux home profiles use it. The macOS
-home profile imports its own `nixpkgs` for `aarch64-darwin` (unfree allowed, **no** overlay, so
-`claude-code` isn't installed there by Nix).
+`flake.nix` builds one `pkgs` per platform with `mkPkgs`: `linuxPkgs` (`x86_64-linux`) and
+`darwinPkgs` (`aarch64-darwin`), both with `allowUnfree = true` and the `claude-code` overlay.
+Both NixOS systems and both Linux home profiles use `linuxPkgs`; the macOS home profile uses
+`darwinPkgs`. `claude-code` is installed by `user/cyberdan/common.nix`, so only the Linux profiles
+get it; on macOS it comes from its own installer in `~/.local/bin`.
+
+Two helpers build the outputs: `mkNixos <host>` (the host directory plus the catppuccin NixOS
+module) and `mkHome <pkgs> <profile>` (the profile plus the catppuccin home-manager module).
 
 ### The import pattern
 
@@ -128,7 +132,7 @@ flake.nix
  ├─ homeConfigurations."cyberdan@<host>" → modules/home-manager/user/cyberdan/<host>.nix
  │                                          └─ ./common.nix
  │                                              └─ ../../{common,gui,shell,tui,vc}
- │   + catppuccin.homeModules.catppuccin + { home.packages = [ pkgs.claude-code ]; }
+ │   + catppuccin.homeModules.catppuccin
  │
  ├─ darwinConfigurations.workLaptop → modules/nix-darwin/hosts/workLaptop.nix
  │                                     └─ ../../nixos/common/{environment,fonts,nix,programs}.nix
@@ -284,13 +288,10 @@ build`) when an update looks large.
    - `imports = [ ./hardware-configuration.nix ../../common ../../gui ../../sound ];`, adding
      `../../nvidia` **only** if the machine has an NVIDIA GPU
 2. Copy the machine's `hardware-configuration.nix` into that directory.
-3. Add an output to `flake.nix`:
+3. Add `"<host>"` to the list in `flake.nix`:
 
    ```nix
-   nixosConfigurations.<host> = lib.nixosSystem {
-     inherit system pkgs;
-     modules = [ ./modules/nixos/hosts/<host> catppuccin.nixosModules.catppuccin ];
-   };
+   nixosConfigurations = lib.genAttrs [ "desktop" "laptop" "<host>" ] mkNixos;
    ```
 
 ### 2. Home profile
@@ -300,18 +301,13 @@ build`) when an update looks large.
    - `hyprland_nvidia = true;` only if an NVIDIA GPU drives the display (not on PRIME laptops)
    - any [custom options](#custom-home-manager-options) that should differ from the defaults
    - `imports = [ ./common.nix ];`
-2. Add an output to `flake.nix`:
+2. Add an entry to `homeConfigurations` in `flake.nix`:
 
    ```nix
-   homeConfigurations."cyberdan@<host>" = home-manager.lib.homeManagerConfiguration {
-     inherit pkgs;
-     modules = [
-       ./modules/home-manager/user/cyberdan/<host>.nix
-       catppuccin.homeModules.catppuccin
-       { home.packages = [ pkgs.claude-code ]; }
-     ];
-   };
+   "cyberdan@<host>" = mkHome linuxPkgs ./modules/home-manager/user/cyberdan/<host>.nix;
    ```
+
+3. Add both to `checks.x86_64-linux` so `nix flake check` builds them.
 
 Then run `git add -A` and rebuild both levels.
 
