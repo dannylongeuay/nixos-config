@@ -226,6 +226,7 @@ in
         bind = [
           (bind "SUPER + T" (dsp.exec "kitty"))
           (bind "SUPER + CTRL + B" (dsp.exec "firefox"))
+          (bind "SUPER + S" (dsp.exec "steam"))
           (bind "SUPER + SPACE" (dsp.exec "tofi-drun | xargs hyprctl dispatch exec --"))
           (bind "SUPER + CTRL + SPACE" (dsp.exec "tofi-run | xargs hyprctl dispatch exec --"))
 

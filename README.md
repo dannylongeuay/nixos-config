@@ -558,6 +558,7 @@ Key repeat is a 200 ms delay at 32 per second, and focus does **not** follow the
 | ----------------------------- | ---------------------------------------------- |
 | `SUPER + T`                   | Open kitty                                     |
 | `SUPER + CTRL + B`            | Open Firefox                                   |
+| `SUPER + S`                   | Open Steam                                     |
 | `SUPER + SPACE`               | App launcher (`tofi-drun`)                     |
 | `SUPER + CTRL + SPACE`        | Command launcher (`tofi-run`)                  |
 | `SUPER + Q`                   | Close window                                   |
